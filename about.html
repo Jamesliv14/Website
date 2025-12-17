@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Riddle & Joke Generator 🤯😂</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        text-align: center;
+    }
+
+    h1 {
+        color: #333;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    button {
+        background-color: #ff7e5f;
+        border: none;
+        padding: 15px 30px;
+        color: white;
+        font-size: 1.2rem;
+        margin: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background-color: #feb47b;
+    }
+
+    #output {
+        margin-top: 20px;
+        font-size: 1.5rem;
+        color: #333;
+        max-width: 600px;
+        min-height: 60px;
+    }
+
+    #category {
+        margin-top: 15px;
+        font-style: italic;
+        color: #555;
+    }
+
+    #answerBtn {
+        display: none;
+        margin-top: 10px;
+        background-color: #4CAF50;
+    }
+
+    #homeBtn {
+        background-color: #3498db;
+        margin-bottom: 20px;
+    }
+
+    #homeBtn:hover {
+        background-color: #5dade2;
+    }
+</style>
+</head>
+<body>
+<a href="index.html">
+    <button id="homeBtn">🏠 Home</button>
+</a>
+
+<h1>Ultimate Riddle & Joke Generator 🤯😂</h1>
+<div>
+    <button onclick="generate('riddle')">Get a Riddle</button>
+    <button onclick="generate('joke')">Get a Joke</button>
+</div>
+<div id="output">Click a button to get started!</div>
+<div id="category"></div>
+<button id="answerBtn" onclick="showAnswer()">Show Answer</button>
+
+<script>
+const riddles = [
+    {q: "I turn once, what is out will not get in. I turn again, what is in will not get out. What am I?", a: "A key"},
+    {q: "The person who makes it, sells it. The person who buys it never uses it. The person who uses it never knows they're using it. What is it?", a: "A coffin"},
+    {q: "I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I?", a: "An echo"},
+    {q: "I am always hungry, I must always be fed. The finger I touch, will soon turn red. What am I?", a: "Fire"},
+    {q: "The more you take, the more you leave behind. What am I?", a: "Footsteps"}
+];
+
+const jokes = [
+    {q: "Why don’t scientists trust atoms?", a: "Because they make up everything!"},
+    {q: "Why did the chicken go to the séance?", a: "To talk to the other side."},
+    {q: "Why don’t programmers like nature?", a: "Too many bugs."},
+    {q: "Why did the scarecrow become a successful neurosurgeon?", a: "Because he was outstanding in his field and learned brain surgery online!"},
+    {q: "What’s orange and sounds like a parrot?", a: "A carrot!"}
+];
+
+let currentItem = null;
+
+function generate(type) {
+    const output = document.getElementById('output');
+    const category = document.getElementById('category');
+    const answerBtn = document.getElementById('answerBtn');
+
+    answerBtn.style.display = 'inline-block';
+
+    if(type === 'riddle') {
+        currentItem = riddles[Math.floor(Math.random() * riddles.length)];
+        output.innerHTML = currentItem.q;
+        category.innerHTML = "Riddle 🧩";
+    } else if(type === 'joke') {
+        currentItem = jokes[Math.floor(Math.random() * jokes.length)];
+        output.innerHTML = currentItem.q;
+        category.innerHTML = "Joke 😂";
+    }
+}
+
+function showAnswer() {
+    if(currentItem) {
+        const output = document.getElementById('output');
+        output.innerHTML = `<strong>Answer:</strong> ${currentItem.a}`;
+    }
+}
+</script>
+</body>
+</html>
+
